@@ -1,0 +1,106 @@
+/* 카드 목록: 화면 너비에 따라 열 개수가 자동으로 바뀌는 그리드 */
+.card-list {
+    counter-reset: card;            /* 카드 번호(01, 02 …)를 세기 위한 카운터 */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    box-sizing: border-box;
+}
+
+/* 카드 한 장: 사진이 전체를 채우는 세로형 포스터 */
+.card {
+    counter-increment: card;
+    position: relative;
+    isolation: isolate;             /* 아래 z-index가 카드 안에서만 적용되게 함 */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;      /* 글자를 카드 아래쪽에 배치 */
+    aspect-ratio: 3 / 4;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 24px;
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* 카드 이미지: 카드 전체를 덮는 배경처럼 사용 */
+.card-img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* 마우스를 올리면 사진이 천천히 확대됨 */
+.card:hover .card-img {
+    transform: scale(1.08);
+}
+
+/* 글자가 잘 보이도록 사진 아래쪽에 깔리는 어두운 그라데이션 */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.45) 40%,
+        rgba(0, 0, 0, 0) 70%
+    );
+}
+
+/* 왼쪽 위 번호 배지 (01, 02 …) */
+.card::before {
+    content: counter(card, decimal-leading-zero);
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.5);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+/* 도시 이름 */
+.card h1 {
+    margin: 0 0 10px;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* 도시 이름 아래 노란 강조선 */
+.card h1::after {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 2px;
+    background-color: #fbbf24;
+}
+
+/* 도시 소개 */
+.card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
+    word-break: keep-all;
+}

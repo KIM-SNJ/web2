@@ -35,14 +35,16 @@ import reportWebVitals from './reportWebVitals';
 // import AttendanceCardBook from "./10/AttendanceCardBook";
 // import NameForm from "./11/NameForm";
 // import FruitSelect from "./11/FruitSelect";
-import Reservation from "./11/Reservation";
+// import Reservation from "./11/Reservation";
+// import ProfileCard from "./12/ProfileCard";
+import DarkOrLight from "./14/DarkOrLight";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 setInterval(() => {
         root.render(
             <React.StrictMode>
-                <Reservation/>
+                <DarkOrLight/>
             </React.StrictMode>
         );
     }, 1000
