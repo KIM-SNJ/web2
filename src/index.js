@@ -37,14 +37,15 @@ import reportWebVitals from './reportWebVitals';
 // import FruitSelect from "./11/FruitSelect";
 // import Reservation from "./11/Reservation";
 // import ProfileCard from "./12/ProfileCard";
-import DarkOrLight from "./14/DarkOrLight";
+// import DarkOrLight from "./14/ex1/DarkOrLight";
+import Shopping from "./14/ex2/Shopping";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 setInterval(() => {
         root.render(
             <React.StrictMode>
-                <DarkOrLight/>
+                <Shopping/>
             </React.StrictMode>
         );
     }, 1000
