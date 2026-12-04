@@ -38,14 +38,14 @@ import reportWebVitals from './reportWebVitals';
 // import Reservation from "./11/Reservation";
 // import ProfileCard from "./12/ProfileCard";
 // import DarkOrLight from "./14/ex1/DarkOrLight";
-import Shopping from "./14/ex2/Shopping";
+import RainWorldApp from "./rainworld/RainWorldApp";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 setInterval(() => {
         root.render(
             <React.StrictMode>
-                <Shopping/>
+                <RainWorldApp/>
             </React.StrictMode>
         );
     }, 1000
